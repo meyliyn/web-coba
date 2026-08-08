@@ -1,0 +1,60 @@
+# ========================================================
+# Netlify Configuration for ChemEdu SMA
+# ========================================================
+
+[build]
+  publish = "dist"
+  command = "echo 'Static build ready'"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Redirects & Clean URL Routing for Netlify
+[[redirects]]
+  from = "/dashboard"
+  to = "/dashboard/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/simulasi"
+  to = "/simulasi/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/materi"
+  to = "/materi/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/quiz"
+  to = "/quiz/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/login"
+  to = "/login/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/register"
+  to = "/register/index.html"
+  status = 200
+
+# Custom HTTP Headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

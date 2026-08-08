@@ -1,0 +1,61 @@
+# ========================================================
+# ChemEdu SMA - Git Ignore Configuration
+# ========================================================
+
+# Sensitive Environment Configurations (DILARANG KE GITHUB)
+.env
+.env.backup
+.env.production
+.env.*.local
+!.env.example
+
+# Dependencies (Otomatis di-install via composer/npm)
+/vendor
+/node_modules
+
+# Logs & Framework Temporary Cache
+*.log
+/storage/logs/*.log
+!/storage/logs/.gitignore
+/storage/framework/cache/data/*
+!/storage/framework/cache/data/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/framework/testing/*
+!/storage/framework/testing/.gitignore
+/storage/*.key
+/storage/pail
+
+# Vite / Frontend Build Cache
+/public/build
+/public/hot
+/public/storage
+/public/fonts-manifest.dev.json
+
+# IDE / Editor Files
+/.vscode
+/.idea
+/.fleet
+/.cursor/
+/.zed
+/.codex
+/.nova
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Testing & Cache
+.phpunit.result.cache
+.phpunit.cache
+
+# Temporary Archives & Scratch
+*.zip
+*.tar.gz
+*.rar
+/scratch
